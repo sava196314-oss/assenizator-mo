@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#0d8a5f"/>
-  <path d="M32 10c-8.8 0-16 6.9-16 15.5C16 37.9 32 54 32 54s16-16.1 16-28.5C48 16.9 40.8 10 32 10Z" fill="#fff"/>
-  <circle cx="32" cy="26" r="5.5" fill="#0d8a5f"/>
-</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 64 64"><path d="M32 4C32 4 11 27.5 11 42C11 53.6 20.4 61 32 61C43.6 61 53 53.6 53 42C53 27.5 32 4 32 4Z" fill="#2563eb"/><text x="32" y="45" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="18">АС</text></svg>
