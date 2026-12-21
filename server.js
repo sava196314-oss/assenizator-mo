@@ -40,6 +40,7 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
   '.woff': 'font/woff',
@@ -239,12 +240,17 @@ function serveStatic(req, res, pathname) {
   const stat = statSync(filePath);
   const ext = extname(filePath).toLowerCase();
   const isHtml = ext === '.html';
+  const isNoCacheFile = /^(driver-sw\.js|driver\.webmanifest)$/.test(relative);
   const isHashedAsset = relative.startsWith('assets/') && /-[A-Za-z0-9_-]{8,}\.(js|css|map)$/.test(relative);
 
   res.writeHead(200, {
     'Content-Type': MIME[ext] || 'application/octet-stream',
     'Content-Length': stat.size,
-    'Cache-Control': isHashedAsset ? 'public, max-age=31536000, immutable' : isHtml ? 'no-cache' : 'public, max-age=3600',
+    'Cache-Control': isHashedAsset
+      ? 'public, max-age=31536000, immutable'
+      : isHtml || isNoCacheFile
+        ? 'no-cache'
+        : 'public, max-age=3600',
     'X-Content-Type-Options': 'nosniff',
   });
   if (req.method === 'HEAD') {
