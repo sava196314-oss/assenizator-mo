@@ -211,6 +211,23 @@ export default {
       return notFoundText();
     }
 
+    // Cloudflare Pages по умолчанию делает 308 с /driver-sim.html на /driver-sim.
+    // Для PWA это ломает scope service worker и start_url, поэтому отдаём страницу
+    // по исходному адресу /driver-sim.html, подменяя путь только для ASSETS.
+    if (pathname === '/driver-sim.html') {
+      const assetUrl = new URL(url);
+      assetUrl.pathname = '/driver-sim';
+      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+    }
+
+    // Service worker должен обновляться сразу, а не жить 4 часа в кэше браузера.
+    if (pathname === '/driver-sw.js') {
+      const res = await env.ASSETS.fetch(request);
+      const headers = new Headers(res.headers);
+      headers.set('Cache-Control', 'no-cache');
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+    }
+
     // Вся остальная статика (index.html, assets/*, driver-sim.html, иконки) — из CDN Pages.
     return env.ASSETS.fetch(request);
   },
